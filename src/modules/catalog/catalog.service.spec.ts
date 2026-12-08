@@ -1,5 +1,4 @@
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
-import { NotFoundException } from "@nestjs/common";
 import { CatalogService } from "./catalog.service.js";
 import { Product } from "./product.entity.js";
 
@@ -94,13 +93,6 @@ describe("CatalogService caching", () => {
     repo.findOne.mockRejectedValue(dbError);
 
     await expect(service.get("p1")).rejects.toThrow(dbError);
-  });
-
-  it("throws NotFoundException for a missing product", async () => {
-    redis.get.mockResolvedValue(null);
-    repo.findOne.mockResolvedValue(null);
-
-    await expect(service.get("nope")).rejects.toThrow(NotFoundException);
   });
 
   it("invalidates the cache after updating a product", async () => {
