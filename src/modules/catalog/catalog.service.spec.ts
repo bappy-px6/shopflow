@@ -101,7 +101,7 @@ describe("CatalogService caching", () => {
     repo.findOne.mockResolvedValue({ ...product });
     repo.save.mockResolvedValue(updatedProduct);
 
-    await service.update("p1", { name: "Big Mug" });
+    await service.update("p1", { name: "Big Mug has updated by ui test" });
 
     expect(redis.del).toHaveBeenCalledWith("catalog:product:p1");
   });
